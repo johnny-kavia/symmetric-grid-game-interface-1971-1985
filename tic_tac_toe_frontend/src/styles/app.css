@@ -1,0 +1,345 @@
+.app {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+}
+
+.shell {
+  width: min(980px, 100%);
+  display: grid;
+  gap: 18px;
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: 1.2fr auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 28%, transparent), transparent 55%),
+    linear-gradient(0deg, color-mix(in srgb, var(--surface) 90%, var(--bg)), var(--surface));
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.logoDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--primary) 16%, transparent);
+  position: absolute;
+  left: 12px;
+  top: 14px;
+}
+
+.logoDot2 {
+  background: var(--accent);
+  left: 22px;
+  top: 22px;
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.brandText {
+  min-width: 0;
+}
+
+.title {
+  font-weight: 720;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--muted-text);
+  margin-top: 2px;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+}
+
+.statusDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--secondary);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--secondary) 18%, transparent);
+}
+
+.statusDot[data-state="won"] {
+  background: var(--accent);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.statusDot[data-state="draw"] {
+  background: color-mix(in srgb, var(--text) 50%, var(--bg));
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.statusText {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.scoreCard {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+  display: grid;
+  gap: 2px;
+  text-align: center;
+}
+
+.scoreLabel {
+  font-size: 12px;
+  color: var(--muted-text);
+}
+
+.scoreValue {
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.controls {
+  display: inline-flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 94%, var(--bg)), var(--surface));
+  color: var(--text);
+  border-radius: 999px;
+  padding: 10px 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+  user-select: none;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.09);
+}
+
+.btn:active {
+  transform: translateY(0px) scale(0.99);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.07);
+}
+
+.btn.ghost {
+  background: transparent;
+  box-shadow: none;
+}
+
+.btn.subtle {
+  background: color-mix(in srgb, var(--surface) 86%, var(--bg));
+  box-shadow: none;
+}
+
+.btn.danger {
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--border));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--danger) 12%, var(--surface)),
+    color-mix(in srgb, var(--surface) 96%, var(--bg))
+  );
+}
+
+.content {
+  display: grid;
+  place-items: center;
+}
+
+.boardWrap {
+  width: min(520px, 100%);
+  display: grid;
+  gap: 14px;
+}
+
+.boardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hint {
+  color: var(--muted-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.board {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+  box-shadow: var(--shadow);
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.cell {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 94%, var(--bg)), var(--surface));
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  display: grid;
+  place-items: center;
+
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px 240px at 50% 30%, var(--cell-hover), transparent 65%);
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.cell:hover::before {
+  opacity: 1;
+}
+
+.cell:hover {
+  transform: translateY(-1px);
+}
+
+.cell:active {
+  transform: translateY(0px) scale(0.99);
+  background: color-mix(in srgb, var(--surface) 88%, var(--bg));
+}
+
+.cell.disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.mark {
+  font-size: clamp(44px, 7.2vw, 76px);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  transform: translateY(1px);
+}
+
+.cell.filled .mark {
+  animation: pop 160ms ease-out;
+}
+
+.cell[data-value="X"] .mark {
+  color: var(--primary);
+  text-shadow: 0 10px 26px color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+.cell[data-value="O"] .mark {
+  color: var(--secondary);
+  text-shadow: 0 10px 26px color-mix(in srgb, var(--secondary) 22%, transparent);
+}
+
+.cell.winning {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: radial-gradient(260px 220px at 50% 30%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface) 94%, var(--bg)), var(--surface));
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.cell.winning .mark {
+  animation: glow 900ms ease-in-out infinite;
+}
+
+.footerBar {
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 10px 20px color-mix(in srgb, var(--accent) 18%, transparent));
+    transform: translateY(1px) scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 14px 26px color-mix(in srgb, var(--accent) 28%, transparent));
+    transform: translateY(1px) scale(1.02);
+  }
+}
+
+@media (max-width: 860px) {
+  .topbar {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .controls {
+    justify-content: flex-start;
+  }
+
+  .scores {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .statusPill {
+    justify-self: start;
+  }
+}
